@@ -1,0 +1,4 @@
+Hadoop is an open source framework
+Hadoop is used for distributed storage
+Hadoop is used for distributed processing
+Big data is processed using Hadoop
