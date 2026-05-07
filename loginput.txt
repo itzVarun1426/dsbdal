@@ -1,0 +1,5 @@
+2026-04-20 10:00:01 INFO System started
+2026-04-20 10:01:15 ERROR Disk not found
+2026-04-20 10:02:20 WARN Memory low
+2026-04-20 10:03:10 INFO User logged in
+2026-04-20 10:04:05 ERROR Connection failed

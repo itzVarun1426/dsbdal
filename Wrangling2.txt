@@ -1,0 +1,51 @@
+2. Data Wrangling II
+Create an “Academic performance” dataset of students and perform the following operations using
+Python.
+1. Scan all variables for missing values and inconsistencies. If there are missing values and/or
+inconsistencies, use any of the suitable techniques to deal with them.
+2. Scan all numeric variables for outliers. If there are outliers, use any of the suitable
+techniques to deal with them.
+3. Apply data transformations on at least one of the variables. The purpose of this
+transformation should be one of the following reasons: to change the scale for better
+understanding of the variable, to convert a non-linear relation into a linear one, or to
+decrease the skewness and convert the distribution into a normal distribution.
+Reason and document your approach properly
+
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Create a synthetic Academic Performance Dataset
+data = {
+    'Student_ID': range(1, 11),
+    'Gender': ['M', 'F', 'M', 'F', 'F', 'M', 'M', 'F', 'M', 'F'],
+    'Math_Score': [85, 90, np.nan, 70, 88, 92, 40, 95, 85, 10], # 10 is an outlier
+    'Reading_Score': [75, 80, 85, np.nan, 90, 45, 88, 92, 80, 78],
+    'Placement_Score': [1200, 1500, 1100, 1300, 1400, 25000, 1250, 1350, 1450, 1150] # 25000 is an outlier
+}
+df = pd.DataFrame(data)
+
+# 1. Handling Missing Values & Inconsistencies
+# Filling missing scores with the Mean (Average)
+df['Math_Score'] = df['Math_Score'].fillna(df['Math_Score'].mean())
+df['Reading_Score'] = df['Reading_Score'].fillna(df['Reading_Score'].median())
+
+# 2. Detecting and Handling Outliers (Using IQR Method)
+# Let's check Placement_Score for outliers
+Q1 = df['Placement_Score'].quantile(0.25)
+Q3 = df['Placement_Score'].quantile(0.75)
+IQR = Q3 - Q1
+lower_bound = Q1 - 1.5 * IQR
+upper_bound = Q3 + 1.5 * IQR
+
+# Capping outliers: Replace values outside bounds with the median
+df.loc[df['Placement_Score'] > upper_bound, 'Placement_Score'] = df['Placement_Score'].median()
+df.loc[df['Placement_Score'] < lower_bound, 'Placement_Score'] = df['Placement_Score'].median()
+
+# 3. Data Transformation (Log Transformation to reduce skewness)
+# Purpose: To scale down large variances and normalize distribution
+df['Transformed_Placement'] = np.log1p(df['Placement_Score'])
+
+print("--- Cleaned Dataset ---")
+print(df)

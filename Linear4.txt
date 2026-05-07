@@ -1,0 +1,70 @@
+4. Data Analytics I
+Create a Linear Regression Model using Python/R to predict home prices using Boston Housing
+Dataset (https://www.kaggle.com/c/boston-housing). The Boston Housing dataset contains
+information about various houses in Boston through different parameters. There are 506 samples
+and 14 feature variables in this dataset.
+The objective is to predict the value of prices of the house using the given features.
+
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Ensure plots appear inline in Jupyter
+%matplotlib inline 
+
+# 1. Load the dataset (Fixing the SyntaxWarning with r"")
+data_url = "http://lib.stat.cmu.edu/datasets/boston"
+raw_df = pd.read_csv(data_url, sep=r"\s+", skiprows=22, header=None)
+
+# Reshaping the data because the Boston file has a multi-line format
+data = np.hstack([raw_df.values[::2, :], raw_df.values[1::2, :2]])
+target = raw_df.values[1::2, 2]
+
+# Create DataFrame
+column_names = ['CRIM', 'ZN', 'INDUS', 'CHAS', 'NOX', 'RM', 'AGE', 'DIS', 'RAD', 'TAX', 'PTRATIO', 'B', 'LSTAT']
+df = pd.DataFrame(data, columns=column_names)
+df['PRICE'] = target
+
+# 2. Exploratory Data Analysis (EDA)
+plt.figure(figsize=(10, 8))
+sns.heatmap(df.corr(), annot=True, cmap='RdYlGn', fmt=".2f")
+plt.title("Correlation Heatmap")
+plt.show()
+
+# 3. Feature Selection
+# 'RM' is a strong predictor, but you can also try 'LSTAT' for better accuracy later
+X = df[['RM']] 
+y = df['PRICE'] 
+
+# 4. Split data into Training and Testing sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# 5. Create and Train the Model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# 6. Make Predictions
+y_pred = model.predict(X_test)
+
+# 7. Evaluate the Model
+mse = mean_squared_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print(f"--- Model Evaluation ---")
+print(f"Mean Squared Error: {mse:.2f}")
+print(f"R-squared Score: {r2:.2f}")
+
+# 8. Plotting the Regression Line
+plt.figure(figsize=(8, 6))
+plt.scatter(X_test, y_test, color='blue', alpha=0.5, label='Actual Data')
+plt.plot(X_test, y_pred, color='red', linewidth=2, label='Regression Line')
+plt.xlabel('Number of Rooms (RM)')
+plt.ylabel('House Price (PRICE)')
+plt.title('Simple Linear Regression: RM vs PRICE')
+plt.legend()
+plt.show()

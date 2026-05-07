@@ -1,0 +1,41 @@
+3. Descriptive Statistics - Measures of Central Tendency and variability
+Perform the following operations on any open source dataset (e.g., data.csv)
+1. Provide summary statistics (mean, median, minimum, maximum, standard deviation) for
+a dataset (age, income etc.) with numeric variables grouped by one of the qualitative
+(categorical) variable. For example, if your categorical variable is age groups and
+quantitative variable is income, then provide summary statistics of income grouped by the
+age groups. Create a list that contains a numeric value for each response to the categorical
+variable.
+2. Write a Python program to display some basic statistical details like percentile, mean,
+standard deviation etc. of the species of ‘Iris-setosa’, ‘Iris-versicolor’ and ‘Iris-versicolor’
+of iris.csv dataset.
+Provide the codes with outputs and explain everything that you do in this step.
+
+import pandas as pd
+import seaborn as sns
+
+# Load the Iris dataset from seaborn's built-in library
+df = sns.load_dataset('iris')
+
+# --- Part 1: Grouped Summary Statistics ---
+# We group by 'species' (categorical) and look at 'sepal_length' (numeric)
+grouped_stats = df.groupby('species')['sepal_length'].agg(['mean', 'median', 'min', 'max', 'std'])
+
+print("--- Statistics of Sepal Length Grouped by Species ---")
+print(grouped_stats)
+
+# Create a list of numeric values for a specific response (e.g., mean sepal length)
+mean_list = grouped_stats['mean'].tolist()
+print(f"\nList of mean values for each species: {mean_list}")
+
+
+# --- Part 2: Specific Statistics for Iris Species ---
+# Filtering and displaying details for each species
+species_list = ['setosa', 'versicolor', 'virginica']
+
+for species in species_list:
+    print(f"\n--- Statistical Details for {species.upper()} ---")
+    # Filter the dataframe for the specific species
+    species_df = df[df['species'] == species]
+    # Display percentile, mean, and std
+    print(species_df.describe())

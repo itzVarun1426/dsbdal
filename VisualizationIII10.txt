@@ -1,0 +1,38 @@
+10. Data Visualization III
+Download the Iris flower dataset or any other dataset into a DataFrame. (e.g.,
+https://archive.ics.uci.edu/ml/datasets/Iris ). Scan the dataset and give the inference as:
+1. List down the features and their types (e.g., numeric, nominal) available in the dataset.
+2. Create a histogram for each feature in the dataset to illustrate the feature distributions.
+3. Create a boxplot for each feature in the dataset.
+4. Compare distributions and identify outliers.
+
+
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# 1. Load the Dataset
+df = sns.load_dataset('iris')
+
+# 2. List Features and Types
+print("--- Feature Information ---")
+print(df.info())
+
+# 3. Create Histograms for each numeric feature
+# This helps illustrate the feature distributions
+fig, axes = plt.subplots(2, 2, figsize=(12, 10))
+features = ['sepal_length', 'sepal_width', 'petal_length', 'petal_width']
+
+for i, feature in enumerate(features):
+    sns.histplot(df[feature], kde=True, ax=axes[i//2, i%2], color='teal')
+    axes[i//2, i%2].set_title(f'Distribution of {feature}')
+
+plt.tight_layout()
+plt.show()
+
+# 4. Create Boxplots for each numeric feature
+# This helps identify outliers and compare spreads
+plt.figure(figsize=(12, 6))
+sns.boxplot(data=df[features])
+plt.title('Boxplots of Iris Features')
+plt.show()

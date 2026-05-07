@@ -1,0 +1,55 @@
+5. Data Analytics II
+1. Implement logistic regression using Python/R to perform classification on
+Social_Network_Ads.csv dataset.
+2. Compute Confusion matrix to find TP, FP, TN, FN, Accuracy, Error rate, Precision, Recall
+on the given dataset.
+
+
+# 1. Load Dataset
+# Assuming the CSV is in the same directory
+# Columns: User ID, Gender, Age, EstimatedSalary, Purchased
+df = pd.read_csv('Social_Network_Ads.csv')
+# Direct link to the raw CSV file on GitHub
+url = "https://raw.githubusercontent.com/Avik-Jain/100-Days-Of-ML-Code/master/datasets/Social_Network_Ads.csv"
+# Loading the dataset
+df = pd.read_csv(url)
+
+# 2. Feature Selection
+# We use Age and Salary to predict 'Purchased' (0 or 1)
+X = df.iloc[:, [2, 3]].values 
+y = df.iloc[:, 4].values
+
+# 3. Split data
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0)
+
+# 4. Feature Scaling (Crucial for Logistic Regression)
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+# 5. Model Training
+classifier = LogisticRegression()
+classifier.fit(X_train, y_train)
+
+# 6. Prediction
+y_pred = classifier.predict(X_test)
+
+# 7. Performance Metrics
+cm = confusion_matrix(y_test, y_pred)
+TN, FP, FN, TP = cm.ravel()
+
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+error_rate = 1 - accuracy
+
+print(f"Confusion Matrix:\n{cm}")
+print(f"True Positives (TP): {TP}")
+print(f"False Positives (FP): {FP}")
+print(f"True Negatives (TN): {TN}")
+print(f"False Negatives (FN): {FN}")
+print(f"--- Statistics ---")
+print(f"Accuracy:  {accuracy:.2f}")
+print(f"Precision: {precision:.2f}")
+print(f"Recall:    {recall:.2f}")
+print(f"Error Rate: {error_rate:.2f}")

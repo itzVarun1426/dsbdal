@@ -1,0 +1,70 @@
+7. Text Analytics
+1. Extract Sample document and apply following document preprocessing methods:
+Tokenization, POS Tagging, stop words removal, Stemming and Lemmatization.
+2. Create representation of document by calculating Term Frequency and Inverse Document
+Frequency.
+
+
+import pandas as pd
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# 1. Fix the LookupError by downloading all required resources
+# 'punkt_tab' is the critical fix for the error you received
+nltk.download('punkt')
+nltk.download('punkt_tab') 
+nltk.download('stopwords')
+nltk.download('averaged_perceptron_tagger_eng') # Updated for newer NLTK
+nltk.download('wordnet')
+nltk.download('omw-1.4') # Required for Lemmatization in many environments
+
+# Sample Document
+text = "The quick brown foxes are jumping over the lazy dogs. Jumping is a fun activity!"
+
+# 1. Tokenization (Splitting text into words/tokens)
+# Using lower() here to normalize the text
+tokens = word_tokenize(text.lower()) 
+
+# 2. POS Tagging (Parts of Speech)
+pos_tags = nltk.pos_tag(tokens)
+
+# 3. Stop Words Removal
+stop_words = set(stopwords.words('english'))
+# We also filter for .isalpha() to remove punctuation like "!"
+filtered_tokens = [w for w in tokens if w.isalpha() and w not in stop_words]
+
+# 4. Stemming (Chopping off suffixes)
+ps = PorterStemmer()
+stemmed_words = [ps.stem(w) for w in filtered_tokens]
+
+# 5. Lemmatization (Reducing word to its dictionary root)
+lemmatizer = WordNetLemmatizer()
+lemmatized_words = [lemmatizer.lemmatize(w, pos='v') for w in filtered_tokens]
+
+# Output the results
+print(f"Original: {text}")
+print(f"Tokens: {tokens}")
+print(f"\nPOS Tags: {pos_tags[:5]}...") # Showing first 5 for brevity
+print(f"Filtered (No Stopwords): {filtered_tokens}")
+print(f"Stemmed: {stemmed_words}")
+print(f"Lemmatized: {lemmatized_words}")
+
+# --- Part 2: TF-IDF Calculation ---
+corpus = [
+    "The quick brown fox jumps",
+    "The lazy dog sleeps",
+    "The fox is quick and the dog is lazy"
+]
+
+tfidf = TfidfVectorizer()
+tfidf_matrix = tfidf.fit_transform(corpus)
+
+# Convert to DataFrame for readability in Jupyter
+df_tfidf = pd.DataFrame(tfidf_matrix.toarray(), columns=tfidf.get_feature_names_out())
+
+print("\n--- TF-IDF Representation ---")
+# Using display(df_tfidf) is often better in Jupyter than print()
+display(df_tfidf)
